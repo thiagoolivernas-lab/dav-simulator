@@ -4,7 +4,7 @@
 
 <a class="navlink" data-path="/dav/" href="{% url 'DAVsimulator:home' %}">
   <i class="bi bi-heart-pulse"></i>
-  Simulador de DAV
+  VAD Simulator
 </a>
 
 <a class="navlink" data-path="/dav/datasets" href="{% url 'DAVsimulator:datasets' %}">
@@ -14,36 +14,36 @@
 
 <a class="navlink" data-path="/dav/sintonia" href="{% url 'DAVsimulator:sintonia' %}">
   <i class="bi bi-sliders"></i>
-  Sintonia
+  Controller Tuning
 </a>
 
 <a class="navlink" data-path="/dav/fuzzy" href="{% url 'DAVsimulator:fuzzy' %}">
   <i class="bi bi-diagram-3"></i>
-  Controle Fuzzy
+  Fuzzy Control
 </a>
 
 <a class="navlink" data-path="/dav/validacao-calibracao" href="{% url 'DAVsimulator:validacao_calibracao' %}">
   <i class="bi bi-clipboard2-pulse"></i>
-  Validacao Calibracao
+  Calibration Validation
 </a>
 
 <a class="navlink" data-path="/dav/validacao-windkessel-dav" href="{% url 'DAVsimulator:validacao_windkessel_dav' %}">
   <i class="bi bi-cpu"></i>
-  Windkessel-DAV
+  Windkessel-VAD
 </a>
 
 <a class="navlink" data-path="/dav/validacao-controle" href="{% url 'DAVsimulator:validacao_controle' %}">
   <i class="bi bi-activity"></i>
-  Validacao Controle
+  Control Validation
 </a>
 
 <a class="navlink" data-path="/dav/validacao-sistema-controle" href="{% url 'DAVsimulator:validacao_sistema_controle' %}">
   <i class="bi bi-graph-up-arrow"></i>
-  Sistema de Controle
+  Control System
 </a>
 
 {% if request.user.is_staff %}
-  <h6>Sistema</h6>
+  <h6>System</h6>
 
   <a class="navlink" data-path="/admin" href="/admin/">
     <i class="bi bi-wrench-adjustable-circle"></i>
