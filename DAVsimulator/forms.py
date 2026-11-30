@@ -2,29 +2,29 @@ from django import forms
 
 
 class SimulacaoDAVForm(forms.Form):
-    fc = forms.FloatField(label="Frequência cardíaca (bpm)", initial=80)
+    fc = forms.FloatField(label="Heart rate (bpm)", initial=80)
     hrv = forms.FloatField(label="HRV / RMSSD (ms)", initial=35)
     spo2 = forms.FloatField(label="SpO₂ (%)", initial=97)
-    temperatura = forms.FloatField(label="Temperatura corporal (°C)", initial=36.7)
-    atividade = forms.FloatField(label="Nível de atividade física", initial=0.3)
+    temperatura = forms.FloatField(label="Body temperature (°C)", initial=36.7)
+    atividade = forms.FloatField(label="Physical activity level", initial=0.3)
 
-    pam_basal = forms.FloatField(label="PAM basal (mmHg)", initial=85)
+    pam_basal = forms.FloatField(label="Baseline MAP (mmHg)", initial=85)
     resistencia = forms.FloatField(
-        label="R_eff simplificada",
+        label="Simplified R_eff",
         initial=18
     )
 
     tau_base = forms.FloatField(
-        label="Tau vascular agregado (s)",
+        label="Lumped vascular time constant (s)",
         initial=0.8,
         min_value=0.05
     )
 
-    vazao_basal = forms.FloatField(label="Vazão basal Q (L/min)", initial=5)
-    rpm_inicial = forms.FloatField(label="RPM inicial da bomba", initial=5200)
-    kp = forms.FloatField(label="Ganho proporcional Kp", initial=20)
+    vazao_basal = forms.FloatField(label="Baseline flow Q (L/min)", initial=5)
+    rpm_inicial = forms.FloatField(label="Initial pump speed (RPM)", initial=5200)
+    kp = forms.FloatField(label="Proportional gain Kp", initial=20)
 
-    duracao = forms.IntegerField(label="Duração da simulação (s)", initial=60)
+    duracao = forms.IntegerField(label="Simulation duration (s)", initial=60)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -34,18 +34,18 @@ class SimulacaoDAVForm(forms.Form):
 
 class SintoniaHemodinamicaForm(forms.Form):
     abp = forms.CharField(
-        label="Sinal ABP",
+        label="ABP signal",
         widget=forms.Textarea(
             attrs={
                 "class": "form-control",
                 "rows": 8,
-                "placeholder": "Cole valores de ABP separados por vírgula, espaço ou quebra de linha. Ex: 82, 85, 90, 96..."
+                "placeholder": "Paste ABP values separated by commas, spaces, or line breaks. E.g.: 82, 85, 90, 96..."
             }
         )
     )
 
     vazao_q = forms.FloatField(
-        label="Q_base assumido/medido (L/min)",
+        label="Assumed/measured Q_base (L/min)",
         initial=5,
         widget=forms.NumberInput(attrs={"class": "form-control"})
     )
@@ -64,6 +64,13 @@ class MIMICRecordUploadForm(forms.ModelForm):
             "arquivo_zip",
             "frequencia_amostragem",            
         ]
+
+        labels = {
+            "nome": "Name",
+            "record_id": "Record ID",
+            "arquivo_zip": "ZIP file",
+            "frequencia_amostragem": "Sampling frequency (Hz)",
+        }
 
         widgets = {
             "nome": forms.TextInput(attrs={"class": "form-control"}),
