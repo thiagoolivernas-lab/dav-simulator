@@ -1,28 +1,28 @@
 # DAV Simulator
 
-Sistema acadêmico em Python/Django para simulação de dispositivo de assistência ventricular (DAV), análise de sinais fisiológicos e avaliação de controle hemodinâmico.
+An academic Python/Django system for ventricular assist device (VAD) simulation, physiological signal analysis, and hemodynamic control evaluation.
 
-O projeto reúne detecção de picos R no ECG com uma CNN, análise de ABP, estimativa de parâmetros hemodinâmicos, demanda fisiológica por lógica fuzzy, curvas de bomba e simulação de controle de RPM com modelo cardiovascular Windkessel. É um protótipo de pesquisa, sem validação para uso clínico.
+The project combines ECG R-peak detection using a convolutional neural network (CNN), arterial blood pressure (ABP) analysis, hemodynamic parameter estimation, fuzzy-logic-based physiological demand inference, pump characteristic curves, and pump speed (RPM) control simulation using a Windkessel cardiovascular model. This is a research prototype and has not been validated for clinical use.
 
-## Requisitos
+## Requirements
 
-- Python **3.13** (versão utilizada no ambiente original: 3.13.2).
-- Git e Git LFS.
-- Espaço para o ambiente TensorFlow, o modelo treinado (~305 MB) e os sinais importados.
+- Python **3.13** (original environment: 3.13.2).
+- Git and Git LFS.
+- Sufficient disk space for TensorFlow, the trained model (~305 MB), and imported signals.
 
-As versões das dependências diretas do ambiente original estão em `requirements.txt`. O notebook de treinamento é material complementar; o arquivo de dependências destina-se à aplicação e aos scripts de resultados, não à reprodução integral do treinamento.
+The direct dependency versions used in the original environment are listed in `requirements.txt`. The training notebook is supplementary material; the dependency file is intended for the application and result-generation scripts, not for full reproduction of model training.
 
-## Instalação no Windows (PowerShell)
+## Installation on Windows (PowerShell)
 
-Antes dos comandos, instale o **Python 3.13** no computador. No instalador do Windows, marque **Add Python to PATH** e mantenha o Python Launcher (`py`) habilitado. Instale também Git e Git LFS. Feche e reabra o PowerShell após instalar.
+Install **Python 3.13** first. In the Windows installer, select **Add Python to PATH** and keep the Python Launcher (`py`) enabled. Install Git and Git LFS as well. Close and reopen PowerShell after installation.
 
-Confira se o Python está disponível:
+Verify the Python installation:
 
 ```powershell
 py -3.13 --version
 ```
 
-O comando deve mostrar `Python 3.13.x`. Depois, baixe o projeto e prepare o ambiente:
+The command should display `Python 3.13.x`. Then clone the repository and set up the environment:
 
 ```powershell
 git lfs install
@@ -37,64 +37,64 @@ Copy-Item .env.example .env
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Abra http://127.0.0.1:8000/dav/ no navegador. O painel geral fica em http://127.0.0.1:8000/.
+Open http://127.0.0.1:8000/dav/ in your browser. The main dashboard is available at http://127.0.0.1:8000/.
 
-No Linux/macOS, crie o ambiente com `python3.13 -m venv .venv`, use `.venv/bin/python` no lugar de `.\.venv\Scripts\python.exe` e copie a configuração com `cp .env.example .env`.
+On Linux/macOS, create the environment with `python3.13 -m venv .venv`, use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe`, and copy the configuration with `cp .env.example .env`.
 
-Para acessar `/admin/`, crie seu próprio usuário:
+To access `/admin/`, create your own user:
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py createsuperuser
 ```
 
-O banco SQLite é criado pelas migrações. Usuários e registros da máquina original não são distribuídos.
+The SQLite database is created by the migrations. Users and records from the original machine are not distributed.
 
-## Modelo de IA e Git LFS
+## AI model and Git LFS
 
-O arquivo `DAVsimulator/modelos/cnn_ecg_treinado.keras` é necessário na inicialização da aplicação e é versionado por Git LFS, conforme `.gitattributes`. Clone com Git e execute `git lfs pull` para obter o modelo completo. Se o carregamento do Keras falhar, confira se o arquivo tem aproximadamente 305 MB; um arquivo de poucas linhas é apenas o ponteiro LFS.
+The file `DAVsimulator/modelos/cnn_ecg_treinado.keras` is required at application startup and is tracked using Git LFS, as specified in `.gitattributes`. Clone with Git and run `git lfs pull` to retrieve the complete model. If Keras fails to load it, check that the file is approximately 305 MB; a file containing only a few lines is merely the LFS pointer.
 
-## Dados do PhysioNet e importação
+## PhysioNet data and import
 
-Os sinais, uploads e banco de dados local não estão incluídos no repositório. Para reproduzir as análises, baixe o registro **3000003** da **MIMIC-III Waveform Database, versão 1.0**, diretamente na fonte:
+Signals, uploads, and the local database are not included in the repository. To reproduce the analyses, download record **3000003** from the **MIMIC-III Waveform Database, version 1.0**, directly from the source:
 
-[Baixar os sinais do registro 3000003 no PhysioNet](https://physionet.org/content/mimic3wdb/1.0/30/3000003/#files-panel)
+[Download record 3000003 from PhysioNet](https://physionet.org/content/mimic3wdb/1.0/30/3000003/#files-panel)
 
-### 1. Baixar os arquivos e preparar o ZIP
+### 1. Download the files and prepare the ZIP archive
 
-1. Abra o link acima e localize a lista de arquivos da pasta `3000003`, na seção **Files**. O comando geral de download mostrado na página aponta para a base inteira; para este projeto, baixe somente os arquivos desse registro.
-2. Crie uma pasta chamada `3000003` no seu computador e salve nela os arquivos da lista, preservando seus nomes e extensões. Use a opção de download do arquivo; se o navegador exibir o conteúdo de um `.hea`, salve o arquivo original sem acrescentar `.txt`.
-3. Inclua o cabeçalho `3000003.hea`, o arquivo `3000003_layout.hea`, todos os pares `.hea` e `.dat` dos segmentos `3000003_0001` até `3000003_0017`, os arquivos `3000003n.hea` e `3000003n.dat` e o arquivo `RECORDS`. Cada segmento precisa de seu `.hea` e do `.dat` de mesmo nome, na mesma pasta.
-4. Compacte a pasta em formato **ZIP**, gerando `3000003.zip`. No Windows, clique com o botão direito na pasta e escolha a opção de compactar em ZIP (ou **Enviar para → Pasta compactada**, conforme a versão). O sistema aceita os arquivos dentro da pasta `3000003` no ZIP; não é necessário extraí-los antes do upload.
+1. Open the link above and locate the files in the `3000003` directory under **Files**. The general download command on the page refers to the entire database; for this project, download only the files belonging to this record.
+2. Create a directory named `3000003` on your computer and save the listed files there, preserving their original names and extensions. Use the file download option; if the browser displays the contents of a `.hea` file, save the original file without appending `.txt`.
+3. Include `3000003.hea`, `3000003_layout.hea`, all `.hea` and `.dat` pairs for segments `3000003_0001` through `3000003_0017`, `3000003n.hea`, `3000003n.dat`, and `RECORDS`. Each segment requires its matching `.hea` and `.dat` files in the same directory.
+4. Compress the directory into a **ZIP** archive named `3000003.zip`. On Windows, right-click the directory and select the ZIP compression option (or **Send to → Compressed (zipped) folder**, depending on the Windows version). The application accepts files within the `3000003` directory inside the ZIP archive; extraction before upload is not required.
 
-### 2. Importar no DAV Simulator
+### 2. Import into DAV Simulator
 
-Com a instalação concluída e o servidor em execução (`python manage.py runserver` no ambiente virtual):
+After installation, with the server running (`python manage.py runserver` in the virtual environment):
 
-1. Abra [Upload de Dataset](http://127.0.0.1:8000/dav/datasets/upload/) ou acesse a lista de datasets e clique em **Enviar dataset**.
-2. Preencha o formulário:
+1. Open the [Dataset Upload page](http://127.0.0.1:8000/dav/datasets/upload/) or navigate to the dataset list and select the dataset upload action.
+2. Complete the form:
 
-   | Campo | Valor |
+   | Field | Value |
    | --- | --- |
-   | Nome | `MIMIC — registro 3000003` |
-   | Record id | `3000003` |
-   | Arquivo zip | Selecione `3000003.zip` |
-   | Frequência amostragem | `125` Hz para os sinais de waveform desse registro |
+   | Name | `MIMIC — record 3000003` |
+   | Record ID | `3000003` |
+   | ZIP file | Select `3000003.zip` |
+   | Sampling frequency | `125` Hz for this record's waveform signals |
 
-3. Clique em **Salvar Dataset** e aguarde o processamento. O sistema extrai o ZIP, lê os cabeçalhos e cadastra os sinais encontrados.
-4. Na [lista de datasets](http://127.0.0.1:8000/dav/datasets/), clique no nome do registro e depois em **Visualizar sinais**.
-5. Selecione o segmento desejado na página de sinais. Para acompanhar o experimento padrão do script da dissertação, utilize `3000003_0008`; a análise alternativa utiliza `3000003_0010`.
+3. Save the dataset and wait for processing. The application extracts the ZIP archive, reads the headers, and registers the detected signals.
+4. In the [dataset list](http://127.0.0.1:8000/dav/datasets/), select the record name and then the signal visualization action.
+5. Select the desired segment on the signal page. For the default experiment in the dissertation script, use `3000003_0008`; the alternative analysis uses `3000003_0010`.
 
-Se nenhum segmento aparecer, confira se o ZIP contém os pares `.hea`/`.dat` com os nomes originais. A presença de um sinal pode variar entre segmentos; selecione um trecho com os canais necessários à análise.
+If no segments appear, verify that the ZIP archive contains the `.hea`/`.dat` pairs with their original names. Signal availability may vary across segments; select a segment containing the channels required for the analysis.
 
-### 3. Executar as análises
+### 3. Run the analyses
 
-Explore a simulação em `/dav/`, a sintonia em `/dav/sintonia/` e as páginas de validação pelo menu. Para gerar os relatórios pelos scripts, siga a seção seguinte. Em uma instalação destinada à reprodução, importe o registro `3000003` primeiro, pois os scripts selecionam o primeiro registro do banco.
+Explore the simulator at `/dav/`, controller tuning at `/dav/sintonia/`, and the validation pages through the menu. To generate reports using the scripts, follow the next section. For a reproduction-oriented installation, import record `3000003` first, as the scripts select the first record in the database.
 
-O script `DAVsimulator/dataset/download_mimic.py` apenas lê o registro remoto e imprime informações; ele não prepara o ZIP nem cadastra os sinais na aplicação.
+The script `DAVsimulator/dataset/download_mimic.py` only reads the remote record and prints information; it does not prepare the ZIP archive or register the signals in the application.
 
-**Fonte dos dados:** Moody, B., Moody, G., Villarroel, M., Clifford, G. D., & Silva, I. (2020). *MIMIC-III Waveform Database (version 1.0).* PhysioNet. [DOI: 10.13026/c2607m](https://doi.org/10.13026/c2607m). Consulte na página do PhysioNet os termos de uso e as referências solicitadas ao utilizar os dados em trabalhos acadêmicos.
+**Data source:** Moody, B., Moody, G., Villarroel, M., Clifford, G. D., & Silva, I. (2020). *MIMIC-III Waveform Database (version 1.0).* PhysioNet. [DOI: 10.13026/c2607m](https://doi.org/10.13026/c2607m). Consult the PhysioNet page for the terms of use and required citations when using these data in academic work.
 
-## Verificação e resultados
+## Verification and results
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py check
@@ -102,16 +102,16 @@ O script `DAVsimulator/dataset/download_mimic.py` apenas lê o registro remoto e
 .\.venv\Scripts\python.exe gerar_resultados_controle_final.py
 ```
 
-Os dois scripts de resultados dependem de um registro importado e dos segmentos esperados pelo experimento. Eles selecionam o primeiro registro do banco; para reproduzir o experimento original, importe o registro correspondente antes de executá-los. Consulte as opções com `python gerar_resultados_dissertacao_final.py --help`. Os relatórios, CSVs e figuras gerados ficam nas pastas `resultados_*`, ignoradas pelo Git.
+Both result-generation scripts require an imported record and the segments expected by the experiment. They select the first record in the database; to reproduce the original experiment, import the corresponding record before running them. View the available options with `python gerar_resultados_dissertacao_final.py --help`. Generated reports, CSV files, and figures are stored in the `resultados_*` directories, which are ignored by Git.
 
-## Organização
+## Repository structure
 
-| Caminho | Conteúdo |
+| Path | Contents |
 | --- | --- |
-| `meusistema/` | Configurações e rotas Django |
-| `DAVsimulator/` | Interface, modelos de dados, formulários e migrações |
-| `DAVsimulator/services/` | Processamento de sinais, IA, fuzzy e controle |
-| `DAVsimulator/modelos/` | CNN treinada, armazenada no Git LFS |
-| `projeto/` | Painel e templates compartilhados |
-| `gerar_resultados_*.py` | Geração de resultados dos experimentos |
-| `CNN_ECG_ATUAL.ipynb` | Notebook complementar de treinamento |
+| `meusistema/` | Django settings and URL routing |
+| `DAVsimulator/` | Interface, data models, forms, and migrations |
+| `DAVsimulator/services/` | Signal processing, AI, fuzzy logic, and control |
+| `DAVsimulator/modelos/` | Trained CNN, stored using Git LFS |
+| `projeto/` | Dashboard and shared templates |
+| `gerar_resultados_*.py` | Experimental result generation |
+| `CNN_ECG_ATUAL.ipynb` | Supplementary training notebook |
