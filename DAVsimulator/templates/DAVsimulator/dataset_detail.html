@@ -16,7 +16,7 @@
         <div class="col-md-3">
             <div class="card shadow-sm border-0">
                 <div class="card-body">
-                    <small class="text-muted">Frequência</small>
+                    <small class="text-muted">Sampling frequency</small>
                     <h3>{{ registro.frequencia_amostragem }} Hz</h3>
                 </div>
             </div>
@@ -53,7 +53,7 @@
 
     <div class="card shadow-sm border-0 mt-4">
         <div class="card-header bg-white">
-            <strong>Observações / Detecção automática</strong>
+            <strong>Notes / Automatic detection</strong>
         </div>
 
         <div class="card-body">
@@ -63,11 +63,11 @@
 
     <div class="mt-4">
         <a href="{% url 'DAVsimulator:datasets' %}" class="btn btn-secondary">
-            Voltar
+            Back
         </a>
 
         <a href="{% url 'DAVsimulator:dataset_sinais' registro.pk %}" class="btn btn-primary">
-            Visualizar sinais
+            View signals
         </a>
 
  
